@@ -165,7 +165,7 @@ mark{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--yel) 75%
     <div class="wrap">
       <h1>수학 1등급으로 가는 길은 이미 정해져 있다</h1>
       <p class="lead">충분한 노력과 바른 방법. 개념(Theory)을 정확히 알고, 훈련(Training)으로 몸에 익히고, 스스로 생각하는 힘(Thinking)을 기르는 3단계 공부법입니다.</p>
-      <div class="cta"><a class="btn y" href="#theory">T1부터 시작하기</a><button type="button" class="btn kakao kk" data-for="" data-title="페르마 3T 수학 학습법 — 개념·훈련·사고 3단계 공부법">카카오톡으로 보내기</button></div>
+      <div class="cta"><a class="btn y" href="#theory">T1부터 시작하기</a><button type="button" class="btn kakao" onclick="document.querySelector('.dash').scrollIntoView({behavior:'smooth'})">상세 페이지 보기</button></div>
       <svg class="pic" role="img" aria-label="T1 개념, T2 훈련, T3 사고로 올라가는 계단. 막히면 개념으로 돌아간다"><use href="#stairs"/></svg>
     </div>
   </div>
@@ -523,10 +523,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <template id="share-tpl">
   <div class="band share"><div class="wrap">
     <h2>이 페이지 공유하기</h2>
-    <p>'카카오톡으로 보내기'를 누르면 소개 문구와 링크가 함께 복사됩니다. 카카오톡 대화방에 붙여 넣으면 계단 그림 미리보기와 함께 보내집니다.</p>
+    <p>링크를 복사해 카카오톡 대화방에 붙여 넣으면 계단 그림 미리보기와 함께 보내집니다.</p>
     <div class="row">
-      <button type="button" class="kk kshare" style="border:0">카카오톡으로 보내기</button>
-      <button type="button" class="copy">링크만 복사</button>
+      <button type="button" class="copy">링크 복사</button>
       <a class="fb" target="_blank" rel="noopener"><span class="dot" style="background:#1877f2"></span>페이스북</a>
       <a class="x" target="_blank" rel="noopener"><span class="dot" style="background:#111"></span>X(트위터)</a>
       <a class="band-s" target="_blank" rel="noopener"><span class="dot" style="background:#00c73c"></span>네이버 밴드</a>
@@ -557,7 +556,7 @@ for (const slot of document.querySelectorAll(".share-slot")) {
   box.querySelector(".blog").href = "https://share.naver.com/web/shareView?url=" + enc(u) + "&title=" + enc(t);
   const inp = box.querySelector("input"), ok = box.querySelector(".ok");
   inp.value = u;
-  const ks = box.querySelector(".kshare"); ks.dataset.for = v; ks.dataset.title = t;
+  
   box.querySelector(".copy").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(u); ok.textContent = "링크를 복사했어요. 원하는 곳에 붙여 넣으세요."; }
     catch (e) { inp.focus(); inp.select(); ok.textContent = "자동 복사가 막혔어요. 선택된 링크를 직접 복사하세요(Ctrl+C / 길게 눌러 복사)."; }
